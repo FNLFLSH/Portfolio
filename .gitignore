@@ -1,0 +1,6 @@
+proxy-errors.log
+__pycache__/
+*.pyc
+.vercel/
+Thumbs.db
+.DS_Store

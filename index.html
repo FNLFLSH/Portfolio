@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ehikioya James Binitie · GT HCI Portfolio</title>
+<meta name="description" content="EDGE: creative technologist working between code, cloth and circuitry. A walk-through 3D portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+<script src="data/github.js"></script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- station labels floating in the room -->
+<div id="labels" class="faded"></div>
+
+<!-- room HUD -->
+<div id="room-hud" class="faded">
+  <div class="tl">Ehikioya James Binitie · GT HCI Portfolio</div>
+  <button class="tr" id="btn-help">Controls</button>
+  <div class="bc"><span><kbd>→</kbd>Next stop on the tour</span><span><kbd>Click</kbd>A station to step in</span></div>
+</div>
+
+<!-- cover = game menu -->
+<section id="menu">
+  <canvas id="embers"></canvas>
+  <div class="board">
+    <div class="slide">
+      <div class="hdr"><span>Ehikioya James Binitie</span><span>GT HCI Portfolio</span><span>01 / 14</span></div>
+      <div class="cover-body">
+        <h1 class="cover-title">GT HCI Portfolio</h1>
+        <div class="cover-art">
+          <div class="bloom"></div>
+          <img id="cover-img" src="assets/p01_collage_of_my_designs_on_a_dark_red_background_br_.jpg" alt="Collage of my designs on a dark red background: BR Low sneakers, tanks, croc jorts, printed long sleeves, the Yahoo classroom robot, AR glasses frame and 3D-printed BR bracelets" draggable="false">
+          <div class="sheen"></div><div class="scan"></div>
+          <span class="zbadge" style="right:14px;top:14px;left:auto;transform:none"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm1 2v2h2v2h-2v2H9v-2H7V9h2V7h2Z"/></svg><em>Enlarge</em></span>
+        </div>
+        <div class="cover-bio">
+          <div class="edge"><i></i><span>EDGE</span></div>
+          <p class="quote" style="margin:0;font-size:24px;line-height:1.35">Creative technologist. I work between code, cloth and circuitry, with a design interest in wearables, adding my touch to the future.</p>
+          <p class="eyebrow" style="margin:0">Every day, a new evolution</p>
+          <div class="loader" id="loader">
+            <div class="bar"><i id="lbar"></i></div>
+            <div class="lt"><span id="ltip">Loading</span><span id="lpct">0%</span></div>
+          </div>
+          <nav class="menu-nav hide" id="menu-nav">
+            <button class="primary sel" data-go="enter">▸ Enter the room</button>
+            <button data-go="help">Controls</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="curtains"><i></i><i></i></div>
+
+<!-- floating slide + side window -->
+<section id="stage">
+  <div class="win" id="mainwin"><div id="slidebox"></div></div>
+  <div class="win" id="sidewin">
+    <div class="schrome">
+      <div class="dots"><i title="Close" id="side-dot"></i><i></i><i></i></div>
+      <div class="st"><b id="side-title"></b><span id="side-url"></span></div>
+      <a id="side-ext" target="_blank" rel="noopener">Open in new tab ↗</a>
+      <button id="side-close">Close ✕</button>
+    </div>
+    <div class="sbody" id="side-body"></div>
+  </div>
+</section>
+
+<div id="hud" class="faded">
+  <button class="rb" id="btn-room">‹ Room</button>
+  <div class="pill">
+    <span><b id="hud-station"></b> · <span id="hud-num"></span> / 14</span>
+    <span class="pips" id="hud-pips"></span>
+    <button class="ab" id="btn-prev" aria-label="Back">←</button>
+    <button class="ab" id="btn-next" aria-label="Forward">→</button>
+  </div>
+  <span class="hint" id="hud-hint">→ to continue · click any image to inspect</span>
+</div>
+
+<div id="lightbox">
+  <div class="lbw"><img alt=""></div>
+  <button class="navbtn l" aria-label="Previous image">‹</button>
+  <button class="navbtn r" aria-label="Next image">›</button>
+  <div class="lbx">CLOSE ✕</div>
+  <div class="lbbar"><span id="lb-cap"></span><span id="lb-n" style="opacity:.55"></span><span style="opacity:.55">· click to zoom</span></div>
+</div>
+
+<button id="esc-hint" class="faded"><kbd>Esc</kbd><span></span></button>
+
+<div id="flash"></div>
+
+<div id="help" class="hide">
+  <div class="card">
+    <h3>Controls</h3>
+    <div class="row"><span><kbd>→</kbd> <kbd>←</kbd></span><span>Next / previous slide. After a section's last slide, → takes you back to the room.</span></div>
+    <div class="row"><span>Click a station</span><span>Step into the Vault, the Lab, the Atelier or the drone.</span></div>
+    <div class="row"><span>Click an image</span><span>Inspect it up close. Click again to zoom, move to pan.</span></div>
+    <div class="row"><span>Click a link</span><span>It opens in a window beside the slide, so you keep your place.</span></div>
+    <div class="row"><span><kbd>Esc</kbd></span><span>Close the window, leave the station, back to the menu.</span></div>
+    <button id="help-close">Got it</button>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
