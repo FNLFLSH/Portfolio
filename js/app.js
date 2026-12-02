@@ -118,7 +118,9 @@ function selMenu(i) { S.menuSel = (i + navBtns.length) % navBtns.length; navBtns
 function menuGo(go) {
   if (S.mode !== 'menu' || S.busy) return;
   if (go === 'help') return toggleHelp(true);
-  startRoom(go === 'enter' ? null : go);
+  // "View as slides": run every station back to back, straight through all the slides
+  S.linear = go === 'slides';
+  startRoom(go === 'enter' ? null : S.linear ? TOUR[0] : go);
 }
 $('#cover-img').addEventListener('click', e => openLightbox(e.target, $('#menu')));
 
@@ -202,6 +204,7 @@ async function leaveStation(next = null, fromEnd = false) {
   if (roomOK && S.station === 'vault') room.closeVault();
   await wait(380);
   if (next) { S.busy = false; return enterStation(next, { fromEnd, walk: true }); }
+  S.linear = false;
   S.mode = 'fly';
   if (roomOK) { room.setMode('fly'); await room.goHome(); room.setMode('room'); }
   S.mode = 'room'; S.station = null; S.busy = false; showRoomHud(true);
@@ -288,7 +291,7 @@ function updateHud() {
   $('#hud-num').textContent = id;
   $('#hud-pips').innerHTML = S.max ? Array.from({ length: S.max + 1 }, (_, k) => `<i class="${k === S.step ? 'on' : ''}"></i>`).join('') : '';
   const last = S.step >= S.max && S.idx === st.slides.length - 1;
-  $('#hud-hint').textContent = last ? '→ back to the room' : '→ to continue · click any image to inspect';
+  $('#hud-hint').textContent = last ? (S.linear && TOUR[S.tourPos + 1] ? '→ next section' : '→ back to the room') : '→ to continue · click any image to inspect';
 }
 
 function next() {
@@ -300,6 +303,7 @@ function next() {
   if (S.step < S.max) { setStep(S.step + 1); return updateHud(); }
   const list = STATIONS[S.station].slides;
   if (S.idx < list.length - 1) return showSlide(S.idx + 1, 'fwd');
+  if (S.linear && TOUR[S.tourPos + 1]) return leaveStation(TOUR[S.tourPos + 1]); // slides mode: straight on
   return leaveStation(); // section finished: back to the room, → then goes to the next stop
 }
 function prev() {
@@ -309,6 +313,7 @@ function prev() {
   if (S.mode !== 'slide') return;
   if (S.step > 0) { setStep(S.step - 1); return updateHud(); }
   if (S.idx > 0) return showSlide(S.idx - 1, 'back', true);
+  if (S.linear && S.tourPos > 0) return leaveStation(TOUR[S.tourPos - 1], true);
   return leaveStation();
 }
 function back() {

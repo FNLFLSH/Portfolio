@@ -115,7 +115,7 @@ export const SLIDES = {
     <div style="width:400px;display:flex;flex-direction:column;justify-content:center;gap:10px">
       <div class="glow-frame" style="--glow:#3aa0ff">${z('p03_concept_render_of_the_original_classroom_robot.jpg', 'Concept render of the original classroom robot', 'width:400px;height:300px;object-fit:cover;object-position:50% 45%;filter:grayscale(1) contrast(1.05)')}</div>
       <p class="cap" style="font-weight:500">The original vision: six-plus sensors, a paper tray and an overhead camera.</p>
-      <div data-s="2" style="display:flex;flex-direction:column;gap:8px;margin-top:6px">${z('p03_blender_classroom_simulation_with_robot.jpg', 'Blender model of the classroom with the robot among the desks', 'width:400px;height:208px;object-fit:cover')}<p class="cap" style="font-weight:500">Modeled in Blender: the robot in a simulation of my classroom.</p></div>
+      <div data-s="2" style="display:flex;flex-direction:column;gap:8px;margin-top:6px">${z('p03_blender_classroom_simulation_with_robot.jpg', 'Blender model of the classroom with the robot among the desks', 'width:400px;height:208px;object-fit:cover')}<p class="cap" style="font-weight:500">Modeled in Blender: the robot in a simulation of our classroom.</p></div>
       <a data-s="4" class="ghost-link" data-open="gh-yahoo">Team repo · DSoyomokun/yahooRobot ↗</a>
     </div>
   </div>
