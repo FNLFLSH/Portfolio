@@ -312,3 +312,12 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;margin-right:6px;border:
 @media (prefers-reduced-motion: reduce){
   .sw,.br-spin,.cover-art .bloom,.cover-art .sheen,.glow-frame::before,.bold-link{animation:none!important}
 }
+
+/* about + contact */
+.contact-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18);color:inherit;text-decoration:none;transition:padding .25s,border-color .25s}
+.contact-row span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.65}
+.contact-row b{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;font-weight:700}
+.contact-row:hover{padding-left:10px;border-color:#fff}
+.cover-contact{margin:0;display:flex;gap:18px;font-size:13px;font-weight:600}
+.cover-contact a{color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.cover-contact a:hover{opacity:1}

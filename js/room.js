@@ -104,6 +104,7 @@ export class Room {
     this.buildAtelier();
     this.buildLab();
     this.buildDrone();
+    this.buildContact();
     this.loadModels();
 
     addEventListener('resize', () => this.resize());
@@ -649,6 +650,38 @@ export class Room {
     this.hitbox(st, .9, .9, .9, 0, 1.35, 0);
   }
 
+  // ── contact card (about + contact) ──────────────────────────
+  buildContact() {
+    const st = this.station('contact', V(-3.7, 0, -1.0), 0.5, [2.1, 1.5], 1.25);
+    st.anchor = V(-3.7, .62, -1.0);
+    // pedestal
+    const dark = this.m(0x111113, .35, .6);
+    this.box(st.props, .5, .04, .5, this.m(0x9a7a3a, .3, .9), 0, .02, 0);
+    this.box(st.props, .34, .86, .34, dark, 0, .47, 0);
+    this.box(st.props, .46, .04, .46, this.m(0x9a7a3a, .3, .9), 0, .92, 0);
+    const ring = this.mesh(new THREE.TorusGeometry(.2, .008, 10, 64), this.glow(0xffd59a, 2.5), st.props, 0, .95, 0);
+    ring.rotation.x = Math.PI / 2;
+    // floating calling card
+    const face = canvasTex(1024, 640, (c, w, h) => {
+      c.fillStyle = '#0b0b0c'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = 'rgba(255,217,154,.7)'; c.lineWidth = 6; c.strokeRect(28, 28, w - 56, h - 56);
+      c.fillStyle = '#fff'; c.textAlign = 'center';
+      c.font = '700 120px Helvetica, Arial, sans-serif'; c.fillText('EDGE', w / 2, 270);
+      c.font = '500 40px Helvetica, Arial, sans-serif'; c.fillStyle = 'rgba(255,255,255,.75)';
+      c.fillText('E H I K I O Y A   J A M E S   B I N I T I E', w / 2, 350);
+      c.fillStyle = '#ffd59a'; c.font = '700 46px Helvetica, Arial, sans-serif';
+      c.fillText('A B O U T   ·   C O N T A C T', w / 2, 470);
+    });
+    const card = this.contactCard = new THREE.Group(); card.position.set(0, 1.3, 0); st.props.add(card);
+    this.box(card, .82, .52, .018, this.m(0x0b0b0c, .3, .5), 0, 0, 0);
+    this.plane(card, .8, .5, new THREE.MeshBasicMaterial({ map: face, toneMapped: false }), 0, 0, .0095);
+    const back = this.plane(card, .8, .5, new THREE.MeshBasicMaterial({ map: face, toneMapped: false }), 0, 0, -.0095); back.rotation.y = Math.PI;
+    const cl = new THREE.PointLight(0xffd59a, 3, 3, 2); cl.position.set(0, 1.3, .4); st.props.add(cl);
+    st.lights.push(cl);
+    st.lights.push(this.spot(0xffe7c4, 14, V(-2.6, 4.2, .2), V(-3.7, .9, -1.0), .5, .7, true, 7));
+    this.hitbox(st, .9, 1.7, .9, 0, .85, 0);
+  }
+
   // ── optional GLB models ────────────────────────────────────
   loadModels() {
     const loader = new GLTFLoader(this.manager);
@@ -733,6 +766,7 @@ export class Room {
     if (this.needle) { this.needle.position.y = .15 + Math.sin(t * 9) * .012; this.handWheel.rotation.x = t * 2.2; }
     if (this.rgb) { const c = new THREE.Color().setHSL((t * .08) % 1, 1, .5); for (const r of this.rgb) r.material.color.copy(c).multiplyScalar(2.5); this.pcLight.color.copy(c); }
     if (this.rbLeds) { const k = 2 + Math.sin(t * 2.2) * 1.2; for (const l of this.rbLeds) l.material.color.setRGB(.23 * k, .63 * k, 1 * k); }
+    if (this.contactCard) { this.contactCard.position.y = 1.3 + Math.sin(t * 1.1 + 1) * .04; this.contactCard.rotation.y = Math.sin(t * .5) * .35; }
     if (this.drone) {
       this.drone.position.y = 1.35 + Math.sin(t * 1.3) * .07;
       this.drone.rotation.y = t * .35;

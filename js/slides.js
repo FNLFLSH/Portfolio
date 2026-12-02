@@ -7,7 +7,7 @@
 
 const A = 'assets/';
 const hdr = (section, n, pr = true) =>
-  `<div class="hdr${pr ? ' pr' : ''}"><span>Ehikioya James Binitie</span><span>${section}</span><span>${n} / 14</span></div>`;
+  `<div class="hdr${pr ? ' pr' : ''}"><span>Ehikioya James Binitie</span><span>${section}</span><span>${n} / 15</span></div>`;
 const z = (src, alt, style = '', extra = '') => {
   const tp = extra.includes('class="tp"');
   extra = extra.replace('class="tp"', '');
@@ -57,14 +57,15 @@ export const STATIONS = {
   lab:     { name: 'Lab',     sub: 'Hardware · Software', slides: ['03', '04', '05'] },
   atelier: { name: 'Atelier', sub: 'Tech packs · Beyond Repair', slides: ['06', '07', '08', '09', '10', '11', '12', '13'] },
   next:    { name: 'What comes next', sub: 'The drone, the glasses, the bracelets', slides: ['14'] },
+  contact: { name: 'About · Contact', sub: 'Say hello', slides: ['15'] },
 };
-export const TOUR = ['vault', 'lab', 'atelier', 'next'];
+export const TOUR = ['vault', 'lab', 'atelier', 'next', 'contact'];
 
 // ── The slides ────────────────────────────────────────────────
 export const SLIDES = {
 '02': { section: 'Vault', html: `
 <div class="slide vault-bg">
-  <div class="hdr" style="border-color:#7A7D80"><span>Ehikioya James Binitie</span><span>Vault</span><span>02 / 14</span></div>
+  <div class="hdr" style="border-color:#7A7D80"><span>Ehikioya James Binitie</span><span>Vault</span><span>02 / 15</span></div>
   <div style="flex:1;display:flex;gap:56px;align-items:center;min-height:0">
     <div style="flex:1;display:flex;flex-direction:column;gap:24px">
       <h1 class="vault-title">VAULT</h1>
@@ -94,7 +95,7 @@ export const SLIDES = {
       <h2 class="helv" style="font-size:54px">My step into hardware</h2>
       <p data-s="1" class="helv" style="font-weight:500;font-size:19px;line-height:1.35">The Yahoo Robot: a classroom robot built to deliver and collect papers so teachers could get back to teaching.</p>
       <p data-s="2" class="b14" style="max-width:640px">The vision was a fully autonomous classroom assistant that mapped the room, skipped empty desks, found raised hands and scanned finished work. With 26 days, we cut it to a working core: a GoPiGo3 and Raspberry Pi 4 that drives a row of desks, avoids obstacles and checks its own turns with an IMU.</p>
-      <p data-s="2" class="b14" style="max-width:640px">I designed it around my own classroom: I mapped the desk layout, saw how much time went to handing out and collecting papers, and had the robot skip empty seats.</p>
+      <p data-s="2" class="b14" style="max-width:640px">We designed it around our own classroom: we mapped the desk layout, saw how much time went to handing out and collecting papers, and had the robot skip empty seats.</p>
       <p data-s="3" class="b14" style="max-width:640px">I led hardware integration: assembly, the Pi, sensors, camera, battery and power.</p>
       <div data-s="4" style="display:flex;flex-direction:column;gap:8px;max-width:660px">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -342,6 +343,27 @@ export const SLIDES = {
     <div data-s="3" class="col12">${z('p14_bracelet_development_blender_model_with_the_beyond.jpg', 'Bracelet development', 'width:100%;height:220px;object-fit:cover')}
       <div style="display:flex;flex-direction:column;gap:4px"><p class="helv" style="font-size:22px">Bracelets</p><p class="quote" style="font-weight:700;font-size:20px">One fit for every wrist.</p></div>
       <p class="b13"><b>A project I’m working on right now.</b> Modeled in Blender, then round after round of test prints in white and black PLA and fit trials on my own wrist. Next is testing the fit on a range of wrists, not just my own, and moving past PLA to materials better suited to something worn every day, working toward a universal fit that can be produced at scale.</p></div>
+  </div>
+</div>` },
+
+'15': { section: 'About', html: `
+<div class="slide">
+  ${hdr('About · Contact', '15', false)}
+  <div style="flex:1;display:flex;gap:72px;align-items:center;min-height:0">
+    <div style="flex:1.3;display:flex;flex-direction:column;gap:20px;min-width:0">
+      <p class="eyebrow">About</p>
+      <h2 class="helv" style="font-size:64px;line-height:1">Ehikioya James Binitie</h2>
+      <p data-s="1" class="helv" style="font-weight:500;font-size:22px;line-height:1.4;max-width:640px">Creative technologist. I work between code, cloth and circuitry, with a design interest in wearables.</p>
+      <p data-s="2" class="b14" style="max-width:640px">I founded the streetwear brand Beyond Repair and built its site, from the 3D archive to the chatbot that answers customers for me. I led hardware integration on the Yahoo classroom robot, and I’m building POP!, a platform for planning and running live events. Every project here started with a problem I ran into myself, and I want to keep building at the place where people, software and physical things meet.</p>
+      <p data-s="2" class="quote" style="font-weight:700;font-size:24px">Every day, a new evolution.</p>
+    </div>
+    <div data-s="3" style="flex:1;display:flex;flex-direction:column;gap:14px;min-width:0">
+      <p class="eyebrow">Contact</p>
+      <a class="contact-row" href="mailto:ejbinitie@gmail.com"><span>Email</span><b>ejbinitie@gmail.com ↗</b></a>
+      <a class="contact-row" href="https://www.linkedin.com/in/ehikioya-binitie/" target="_blank" rel="noopener"><span>LinkedIn</span><b>in/ehikioya-binitie ↗</b></a>
+      <a class="contact-row" href="https://github.com/FNLFLSH" target="_blank" rel="noopener"><span>GitHub</span><b>FNLFLSH ↗</b></a>
+      <a class="contact-row" href="https://beyondrepair.us" target="_blank" rel="noopener"><span>Beyond Repair</span><b>beyondrepair.us ↗</b></a>
+    </div>
   </div>
 </div>` },
 };
