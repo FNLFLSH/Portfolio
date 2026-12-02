@@ -94,6 +94,7 @@ export const SLIDES = {
       <h2 class="helv" style="font-size:54px">My step into hardware</h2>
       <p data-s="1" class="helv" style="font-weight:500;font-size:19px;line-height:1.35">The Yahoo Robot: a classroom robot built to deliver and collect papers so teachers could get back to teaching.</p>
       <p data-s="2" class="b14" style="max-width:640px">The vision was a fully autonomous classroom assistant that mapped the room, skipped empty desks, found raised hands and scanned finished work. With 26 days, we cut it to a working core: a GoPiGo3 and Raspberry Pi 4 that drives a row of desks, avoids obstacles and checks its own turns with an IMU.</p>
+      <p data-s="2" class="b14" style="max-width:640px">I designed it around my own classroom: I mapped the desk layout, saw how much time went to handing out and collecting papers, and had the robot skip empty seats.</p>
       <p data-s="3" class="b14" style="max-width:640px">I led hardware integration: assembly, the Pi, sensors, camera, battery and power.</p>
       <div data-s="4" style="display:flex;flex-direction:column;gap:8px;max-width:660px">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -145,7 +146,7 @@ export const SLIDES = {
       <h2 class="helv" style="font-weight:800;font-size:96px;line-height:.9;letter-spacing:-.03em">POP!</h2>
       <p class="quote" style="font-weight:700;font-size:26px;line-height:1.1">A spatial platform for live events</p></div>
     <div data-s="1" style="display:flex;flex-direction:column;gap:10px;max-width:560px">
-      <p class="b13">POP! is a platform I’m currently building to help people plan, run and discover live events. It grew out of organizing pop-ups for my streetwear brand, Beyond Repair. A floor plan could show where the runway and merch table belonged, but everyone working the show also needed to know who was handling check-in, when the DJ should switch tracks and where guests should go. I’ve now started building it as a native iOS app.</p>
+      <p class="b13">One of my Beyond Repair pop-ups drew 130 guests, and every question landed on me, from who was running the door to when to restock the alcohol. POP! gives each role its own view, so the host isn’t the bottleneck. It’s a platform I’m currently building to plan, run and discover live events, and I’ve started building it as a native iOS app.</p>
     </div>
   </div>
   <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:stretch">
@@ -260,7 +261,7 @@ export const SLIDES = {
 <div class="slide">
   ${hdr('Tech packs', '11')}
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
-    <div style="display:flex;flex-direction:column;gap:10px"><p class="eyebrow">Apparel · Jorts · [CONFIRM: status]</p><h2 class="gothic">Hardware on a garment</h2></div>
+    <div style="display:flex;flex-direction:column;gap:10px"><p class="eyebrow">Apparel · Jorts</p><h2 class="gothic">Hardware on a garment</h2></div>
     <p data-s="1" class="b14" style="max-width:470px">Eleven pages specifying leathers, a two-way zip that changes the silhouette, and custom metal hardware.</p>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px">
@@ -339,7 +340,7 @@ export const SLIDES = {
       <p class="b13">A project I started and set down. I printed the frames and wrote computer-vision software with my webcam: draw a box in the air with your finger and it creates a page. That's as far as it went. Taking it further is exactly the kind of work I want to do here.</p></div>
     <div data-s="3" class="col12">${z('p14_bracelet_development_blender_model_with_the_beyond.jpg', 'Bracelet development', 'width:100%;height:220px;object-fit:cover')}
       <div style="display:flex;flex-direction:column;gap:4px"><p class="helv" style="font-size:22px">Bracelets</p><p class="quote" style="font-weight:700;font-size:20px">One fit for every wrist.</p></div>
-      <p class="b13"><b>A project I’m working on right now.</b> Modeled in Blender, then round after round of test prints in white and black PLA and fit trials on my own wrist. Next is moving past PLA to materials better suited to something worn every day, working toward a universal fit that can be produced at scale.</p></div>
+      <p class="b13"><b>A project I’m working on right now.</b> Modeled in Blender, then round after round of test prints in white and black PLA and fit trials on my own wrist. Next is testing the fit on a range of wrists, not just my own, and moving past PLA to materials better suited to something worn every day, working toward a universal fit that can be produced at scale.</p></div>
   </div>
 </div>` },
 };
