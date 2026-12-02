@@ -120,10 +120,20 @@ function menuGo(go) {
   if (go === 'help') return toggleHelp(true);
   // "View as slides": run every station back to back, straight through all the slides
   S.linear = go === 'slides';
-  startRoom(go === 'enter' ? null : S.linear ? TOUR[0] : go);
+  if (S.linear) return startSlides();
+  startRoom(go === 'enter' ? null : go);
 }
 $('#cover-img').addEventListener('click', e => openLightbox(e.target, $('#menu')));
 
+// slides only: no 3D room, just the slides on a plain background
+async function startSlides() {
+  S.busy = true;
+  curtains.classList.add('fast', 'closed'); await wait(520);
+  menu.classList.add('gone'); document.body.classList.add('flat');
+  curtains.classList.remove('fast');
+  await wait(120); curtains.classList.remove('closed');
+  S.busy = false; enterStation(TOUR[0]);
+}
 async function startRoom(target) {
   S.busy = true;
   curtains.classList.add('fast', 'closed');
@@ -142,6 +152,7 @@ async function backToMenu() {
   S.busy = true; showRoomHud(false);
   curtains.classList.add('fast', 'closed'); await wait(520);
   menu.classList.remove('gone'); curtains.classList.remove('fast');
+  S.linear = false; document.body.classList.remove('flat');
   if (roomOK) room.setMode('menu');
   await wait(100); curtains.classList.remove('closed');
   S.mode = 'menu'; S.busy = false;
@@ -186,7 +197,7 @@ gl.addEventListener('click', () => { if (S.mode === 'room' && !S.busy && room.ho
 async function enterStation(key, { fromEnd = false, walk = false } = {}) {
   S.busy = true; S.mode = 'fly'; S.station = key; S.tourPos = TOUR.indexOf(key); S.visited.add(key);
   showRoomHud(false); gl.style.cursor = 'default';
-  if (roomOK) {
+  if (roomOK && !S.linear) {
     room.setHover(null); room.setMode('fly');
     await room.goStation(key, walk ? 1700 : 1500);
     if (key === 'vault') { const fast = S.vaultSeen; await room.openVault(fast); flash(); S.vaultSeen = true; await wait(fast ? 150 : 320); }
@@ -201,10 +212,10 @@ async function leaveStation(next = null, fromEnd = false) {
   S.busy = true; closeLightbox(true); closeSide();
   for (const o of $$('.sw', slidebox)) { o.className = 'sw depart'; setTimeout(() => o.remove(), 700); }
   hud.classList.add('faded'); gl.classList.remove('dim'); stage.classList.remove('live');
-  if (roomOK && S.station === 'vault') room.closeVault();
+  if (roomOK && S.station === 'vault' && !S.linear) room.closeVault();
   await wait(380);
   if (next) { S.busy = false; return enterStation(next, { fromEnd, walk: true }); }
-  S.linear = false;
+  if (S.linear) { S.station = null; S.busy = false; S.mode = 'room'; return backToMenu(); }
   S.mode = 'fly';
   if (roomOK) { room.setMode('fly'); await room.goHome(); room.setMode('room'); }
   S.mode = 'room'; S.station = null; S.busy = false; showRoomHud(true);
@@ -291,7 +302,7 @@ function updateHud() {
   $('#hud-num').textContent = id;
   $('#hud-pips').innerHTML = S.max ? Array.from({ length: S.max + 1 }, (_, k) => `<i class="${k === S.step ? 'on' : ''}"></i>`).join('') : '';
   const last = S.step >= S.max && S.idx === st.slides.length - 1;
-  $('#hud-hint').textContent = last ? (S.linear && TOUR[S.tourPos + 1] ? '→ next section' : '→ back to the room') : '→ to continue · click any image to inspect';
+  $('#hud-hint').textContent = last ? (S.linear ? (TOUR[S.tourPos + 1] ? '→ next section' : '→ back to the menu') : '→ back to the room') : '→ to continue · click any image to inspect';
 }
 
 function next() {
@@ -529,6 +540,7 @@ setInterval(() => {
   const what = !$('#help').classList.contains('hide') ? 'Close controls'
     : LB.open ? 'Close image'
     : S.side ? 'Close window'
+    : S.linear && S.mode === 'slide' ? 'Back to menu'
     : S.mode === 'slide' || (S.mode === 'fly' && S.station) ? 'Exit to the room'
     : S.mode === 'room' || S.mode === 'fly' ? 'Back to menu' : '';
   escHint.classList.toggle('faded', !what);

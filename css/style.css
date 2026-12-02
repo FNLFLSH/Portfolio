@@ -321,3 +321,7 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;margin-right:6px;border:
 .cover-contact{margin:0;display:flex;gap:18px;font-size:13px;font-weight:600}
 .cover-contact a{color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85}
 .cover-contact a:hover{opacity:1}
+
+/* slides only: hide the 3D room */
+body.flat #gl,body.flat #labels,body.flat #room-hud,body.flat #btn-room{display:none}
+body.flat{background:radial-gradient(ellipse at 50% 40%,#161618,#050506 70%)}
