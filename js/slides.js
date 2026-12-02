@@ -355,7 +355,7 @@ export const SLIDES = {
       <p class="b13">A project I started and set down. I printed the frames and wrote computer-vision software with my webcam: draw a box in the air with your finger and it creates a page. That's as far as it went. Taking it further is exactly the kind of work I want to do here.</p></div>
     <div data-s="3" class="col12">${z('p14_bracelet_development_blender_model_with_the_beyond.jpg', 'Bracelet development', 'width:100%;height:220px;object-fit:cover')}
       <div style="display:flex;flex-direction:column;gap:4px"><p class="helv" style="font-size:22px">Bracelets</p><p class="quote" style="font-weight:700;font-size:20px">One fit for every wrist.</p></div>
-      <p class="b13"><b>A project I’m working on right now.</b> Modelled in Blender, then round after round of test prints in white and black PLA and fit trials on my own wrist. Next is moving past PLA to materials better suited to something worn every day, working toward a universal fit that can be produced at scale.</p></div>
+      <p class="b13"><b>A project I’m working on right now.</b> Modeled in Blender, then round after round of test prints in white and black PLA and fit trials on my own wrist. Next is moving past PLA to materials better suited to something worn every day, working toward a universal fit that can be produced at scale.</p></div>
   </div>
 </div>` },
 };
