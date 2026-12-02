@@ -357,6 +357,8 @@ const urlFor = L => L.type === 'github' ? (window.GH_CACHE?.[L.key]?.url || `htt
 let sideTimers = [];
 function openSide(key) {
   const L = LINKS[key]; if (!L) return;
+  // no pass-through here (e.g. a static host): the store can't be embedded, so go straight to it
+  if (L.type === 'site' && proxyKnown === false) { window.open(L.url, '_blank', 'noopener'); return; }
   if (S.side === key) { sidewin.animate([{ transform: getComputedStyle(sidewin).transform }, { transform: getComputedStyle(sidewin).transform + ' scale(1.02)' }, { transform: getComputedStyle(sidewin).transform }], 350); return; }
   const swapping = !!S.side; S.side = key;
   stage.classList.toggle('phone', !!L.phone);
@@ -408,8 +410,10 @@ async function ghGet(key) {
   } catch { return { private: true, repo, offline: true }; }
 }
 
-let proxyOK;
-const hasProxy = () => (proxyOK ??= fetch('br/__probe', { cache: 'no-store' }).then(r => r.headers.get('X-BR-Proxy') === '1').catch(() => false));
+// check once at startup whether the store pass-through is available (local serve.py or Vercel)
+let proxyOK, proxyKnown = null;
+const hasProxy = () => (proxyOK ??= fetch('br/__probe', { cache: 'no-store' }).then(r => r.headers.get('X-BR-Proxy') === '1').catch(() => false).then(ok => (proxyKnown = ok)));
+hasProxy();
 const RENDER = {
   // live site through the presentation's own server (falls back to a walkthrough if it isn't available)
   site(L, body) {
@@ -417,7 +421,7 @@ const RENDER = {
     hasProxy().then(ok => {
       if (S.side == null || LINKS[S.side] !== L) return;
       if (ok) { RENDER.iframe({ ...L, url: 'br' + L.path }, body); $('iframe', body).setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals'); if (L.phone) requestAnimationFrame(fitPhone); }
-      else RENDER.preview(L, body);
+      else { closeSide(); window.open(L.url, '_blank', 'noopener'); }
     });
   },
   iframe(L, body) {
@@ -468,23 +472,6 @@ const RENDER = {
     if (L.items.length < 2) { $$('.navbtn', body).forEach(b => b.remove()); $('.pips', body).remove(); v.loop = true; }
     else v.addEventListener('ended', () => set(i + 1));
     set(0);
-  },
-  preview(L, body) {
-    let i = 0;
-    body.innerHTML = `<div class="pv">${L.items.map(it => `<img src="${it.src}" alt="${esc(it.caption)}">`).join('')}
-      <div class="note"><span>${esc(L.note)}</span><a class="go" href="${L.url}" target="_blank" rel="noopener">Enter the live site ↗</a></div>
-      <button class="navbtn l" aria-label="Previous">‹</button><button class="navbtn r" aria-label="Next">›</button>
-      <div class="vcap"><b></b><span class="pips"></span></div></div>`;
-    const imgs = $$('img', body);
-    const set = k => {
-      i = (k + imgs.length) % imgs.length;
-      imgs.forEach((im, n) => im.classList.toggle('on', n === i));
-      $('.vcap b', body).textContent = L.items[i].caption;
-      $('.pips', body).innerHTML = imgs.map((_, n) => `<i class="${n === i ? 'on' : ''}"></i>`).join('');
-    };
-    const restart = () => { sideTimers.forEach(clearInterval); sideTimers = [setInterval(() => set(i + 1), 3800)]; };
-    $('.navbtn.l', body).onclick = () => { set(i - 1); restart(); }; $('.navbtn.r', body).onclick = () => { set(i + 1); restart(); };
-    set(0); restart();
   },
 };
 

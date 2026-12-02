@@ -38,14 +38,7 @@ export const LINKS = {
     title: 'Yahoo Robot · Implementation details',
   },
   'br-archive': {
-    type: 'site', path: '/collections', title: 'Beyond Repair · Archive', url: 'https://beyondrepair.us/collections',
-    note: 'The live archive opens in its own tab. Here is a look at each collection page.',
-    items: [
-      { src: A + 'p02_website_3d_characters.jpg', caption: 'The archive · a 3D character per collection' },
-      { src: A + 'p13_goliath_collection_page_framed_film_and_a_grid_of_.jpg', caption: 'Goliath' },
-      { src: A + 'p13_chaos_collection_page_framed_film_and_a_grid_of_ch.jpg', caption: 'Chaos' },
-      { src: A + 'p13_heist_collection_page_framed_film_and_night_photos.jpg', caption: 'Heist' },
-    ],
+    type: 'site', path: '/collections', phone: true, title: 'Beyond Repair · Archive', url: 'https://beyondrepair.us/collections',
   },
   'robot-videos': {
     type: 'video', title: 'Yahoo Robot running',
@@ -54,16 +47,7 @@ export const LINKS = {
     ],
   },
   'beyondrepair': {
-    type: 'site', path: '/', phone: true, title: 'Beyond Repair', url: 'https://beyondrepair.us',
-    note: 'The live store opens in its own tab. Here is the path a visitor takes through it.',
-    items: [
-      { src: A + 'p12_enter_page_the_spinning_3d_br_crest_with_a_hand_dr.jpg', caption: 'Enter · choose your side' },
-      { src: A + 'p02_website_3d_characters.jpg', caption: 'Archive · a 3D character per collection' },
-      { src: A + 'p12_goliath_collection_page_lookbook_video_in_an_ornat.jpg', caption: 'Collection · Goliath' },
-      { src: A + 'p12_tank_product_page_with_colour_and_size_options_in_.jpg', caption: 'Product · the Goliath tank' },
-      { src: A + 'p12_the_collection_page_in_dark_mode_with_silver_frame.jpg', caption: 'Dark and light mode' },
-      { src: A + 'p12_beyondagent_chat_where_a_customer_asks_to_change_t.jpg', caption: 'BeyondAgent → Telegram handoff' },
-    ],
+    type: 'site', path: '/collections/goliath', phone: true, title: 'Beyond Repair', url: 'https://beyondrepair.us/collections/goliath',
   },
 };
 
