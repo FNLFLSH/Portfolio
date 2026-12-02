@@ -42,9 +42,9 @@ export const LINKS = {
     note: 'The live archive opens in its own tab. Here is a look at each collection page.',
     items: [
       { src: A + 'p02_website_3d_characters.jpg', caption: 'The archive · a 3D character per collection' },
-      { src: A + 'p13_goliath_collection_page_framed_film_and_a_grid_of_.jpg', caption: 'Goliath · two forces, one fight' },
-      { src: A + 'p13_chaos_collection_page_framed_film_and_a_grid_of_ch.jpg', caption: 'Chaos · chainmail, stone, warm light' },
-      { src: A + 'p13_heist_collection_page_framed_film_and_night_photos.jpg', caption: 'Heist · masks, bags and a bank vault' },
+      { src: A + 'p13_goliath_collection_page_framed_film_and_a_grid_of_.jpg', caption: 'Goliath' },
+      { src: A + 'p13_chaos_collection_page_framed_film_and_a_grid_of_ch.jpg', caption: 'Chaos' },
+      { src: A + 'p13_heist_collection_page_framed_film_and_night_photos.jpg', caption: 'Heist' },
     ],
   },
   'robot-videos': {
@@ -161,26 +161,26 @@ export const SLIDES = {
       <h2 class="helv" style="font-weight:800;font-size:96px;line-height:.9;letter-spacing:-.03em">POP!</h2>
       <p class="quote" style="font-weight:700;font-size:26px;line-height:1.1">A spatial platform for live events</p></div>
     <div data-s="1" style="display:flex;flex-direction:column;gap:10px;max-width:560px">
-      <p class="b13">POP! is a platform I’m building to help people plan, run, and discover live events. The idea grew out of organizing pop-ups for my streetwear brand, Beyond Repair. A floor plan could show where the runway and merch table belonged, but the people working the show also needed to know who was handling check-in, when the DJ should switch tracks, and where guests should go.</p>
+      <p class="b13">POP! is a platform I’m currently building to help people plan, run and discover live events. It grew out of organizing pop-ups for my streetwear brand, Beyond Repair. A floor plan could show where the runway and merch table belonged, but everyone working the show also needed to know who was handling check-in, when the DJ should switch tracks and where guests should go. I’ve now started building it as a native iOS app.</p>
     </div>
   </div>
   <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:stretch">
     <a data-s="2" class="pop-card" data-open="pop-site" aria-label="Open POP Spatial Studio">
       <p class="eyebrow"><span class="live-dot"></span>Live build</p>
       <div style="display:flex;flex-direction:column;gap:10px"><span class="helv" style="font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1">POP! Spatial Studio ↗</span>
-      <span style="font-size:13px;font-weight:500;line-height:1.5">POP! connects event planning, staffing, and ticketing around an interactive 3D venue model. Inspired by my work producing Beyond Repair pop-ups, I’m building it to help organizers design the space, coordinate their crew, and guide attendees from discovery to the door.</span></div>
+      <span style="font-size:13px;font-weight:500;line-height:1.5">POP! connects event planning, staffing, vendors and ticketing around an interactive 3D venue model, helping organizers design the space, coordinate everyone involved and guide attendees from discovery to the door.</span></div>
       <span class="pop-cta"><span class="live-dot"></span>Open the live studio <b>▸</b></span>
     </a>
     <div data-s="2" style="display:flex;flex-direction:column;gap:4px"><p class="eyebrow" style="margin-bottom:8px">Earlier versions</p>
       <a class="repo-row" data-open="gh-pop1"><span class="helv" style="font-size:17px;font-weight:700">Version 1</span><span>FNLFLSH/POP- ↗</span></a>
       <a class="repo-row" data-open="gh-pop2"><span class="helv" style="font-size:17px;font-weight:700">Version 2</span><span>FNLFLSH/POP_v2 ↗</span></a>
       <a class="repo-row" data-open="gh-pop3"><span class="helv" style="font-size:17px;font-weight:700">Version 3</span><span>FNLFLSH/POP_V3 ↗</span></a>
-      <p class="b13" style="margin-top:8px">Each repo tried a different take on the same problem before it became Spatial Studio.</p>
+      <p class="b13" style="margin-top:8px">Each repo tried a different take on the same problem before it became Spatial Studio. The native iOS version is in progress and not public yet.</p>
     </div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start">
     <div data-s="3" class="step-col"><p class="eyebrow">01 · Plan</p><p class="helv" style="font-size:19px;font-weight:700">Arrange the venue in 3D</p><p class="b13">At the center of POP! is an iPad planning tool that lets organizers arrange a 3D model of a venue and assign people to the spaces they’ll manage.</p></div>
-    <div data-s="3" class="step-col"><p class="eyebrow">02 · Staff</p><p class="helv" style="font-size:19px;font-weight:700">Every space has an owner</p><p class="b13">A host could place a check-in station by the entrance, assign a teammate, and give them a mobile ticket scanner for the night.</p></div>
+    <div data-s="3" class="step-col"><p class="eyebrow">02 · Staff &amp; vendors</p><p class="helv" style="font-size:19px;font-weight:700">Everyone gets their own view</p><p class="b13">A host can place a check-in station by the entrance, assign a teammate and hand them a ticket scanner. Vendors get access too, with their own insights and the tools they need to have a successful night.</p></div>
     <div data-s="3" class="step-col"><p class="eyebrow">03 · Attend</p><p class="helv" style="font-size:19px;font-weight:700">Discovery to the door</p><p class="b13">For attendees, the vision is a single place to discover an event, buy a ticket, get directions, and preview the space before arriving.</p></div>
   </div>
 </div>` },
@@ -220,7 +220,7 @@ export const SLIDES = {
   ${hdr('Tech packs', '08')}
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
     <div style="display:flex;flex-direction:column;gap:10px"><p class="eyebrow">Footwear · BR Low</p><h2 class="gothic">Material to sample</h2></div>
-    <p data-s="1" class="b14" style="max-width:470px">Testing how the moulded wing held its shape, how the raw canvas frayed, and whether the embossed logo read on suede.</p>
+    <p data-s="1" class="b14" style="max-width:470px">Testing how the moulded leather wing held its shape, how the raw canvas frayed, and whether the embossed logo read on suede.</p>
   </div>
   <div style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;min-height:0">
     <div data-s="2" style="display:flex;flex-direction:column;gap:10px">${z('p02_shoe_material_samples.jpg', 'Material samples', 'width:100%;height:270px;object-fit:cover')}${cap('Material samples.', 'Wing, embossed suede label and heel piece on the factory sheet.')}${z('p08_heel_close_up_of_the_finished_pair.jpg', 'Heel close-up of the finished pair', 'width:100%;height:180px;object-fit:cover')}</div>
@@ -233,14 +233,14 @@ export const SLIDES = {
 <div class="slide">
   ${hdr('Tech packs', '09')}
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
-    <div style="display:flex;flex-direction:column;gap:10px"><p class="eyebrow">Apparel · Goliath</p><h2 class="gothic">The Goliath tank</h2></div>
+    <div style="display:flex;flex-direction:column;gap:10px"><p class="eyebrow">Apparel · Goliath</p><h2 class="gothic readable">The Goliath tank</h2></div>
     <p data-s="1" class="helv" style="max-width:470px;font-size:30px;font-weight:700;line-height:1.15">Waxed cotton in black and white.</p>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px">
     <div data-s="2" class="col10">${z('p06_tank_tech_pack.jpg', 'Tank tech pack v1', 'height:392px', 'class="tp"')}${cap('v1.', 'Chest mark, a script logo down the side seam and a large back graphic.')}</div>
-    <div data-s="2" class="col10">${z('p09_tank_tech_pack_v2.jpg', 'Tank tech pack v2', 'height:392px', 'class="tp"')}${cap('v2.', 'The side logo is cut, so the chest mark and back graphic carry it.')}</div>
-    <div data-s="3" class="col10">${z('p02_tank_wax_spec.jpg', 'Wax finish specification', 'height:392px', 'class="tp"')}${cap('Finish.', 'Wax applied unevenly on purpose: harder in places, with splatter matched to a reference.')}</div>
-    <div data-s="3" class="col10">${z('p09_tank_tech_pack_v2_white.jpg', 'Tank tech pack v2, white', 'height:392px', 'class="tp"')}${cap('White.', 'The same pattern in waxed white, sold on the site at $50.')}</div>
+    <div data-s="2" class="col10">${z('p09_tank_tech_pack_v2.jpg', 'Tank tech pack v2', 'height:392px', 'class="tp"')}${cap('v2.', 'The second design: a cleaner take that lets the chest mark and back graphic lead.')}</div>
+    <div data-s="3" class="col10">${z('p02_tank_wax_spec.jpg', 'Wax finish specification', 'height:392px', 'class="tp"')}${cap('Finish.', 'The manufacturer spec for the waxing process, referenced to Dior’s luster jeans. The wax goes on unevenly on purpose, heavier in places, with splatter matched to the reference.')}</div>
+    <div data-s="3" class="col10">${z('p09_tank_tech_pack_v2_white.jpg', 'Tank tech pack v2, white', 'height:392px', 'class="tp"')}${cap('White.', 'Black and white are both sold on the site for $50.')}</div>
   </div>
   ${sealsB(9, 4)}
 </div>` },
@@ -249,7 +249,7 @@ export const SLIDES = {
 <div class="slide">
   ${hdr('Tech packs', '10')}
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
-    <div style="display:flex;flex-direction:column;gap:10px"><p class="eyebrow">Apparel · Long sleeve</p><h2 class="gothic">Spec <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:.8em;margin:0 .08em">vs.</span> sample</h2></div>
+    <div style="display:flex;flex-direction:column;gap:10px"><p class="eyebrow">Apparel · Long sleeve</p><h2 class="gothic readable">Spec <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:.8em;margin:0 .08em">vs.</span> sample</h2></div>
     <p data-s="1" class="b14" style="max-width:470px">A fitted long sleeve with a screen-printed cross and wings, a 3-button placket and a sleeve that widens at the cuff.</p>
   </div>
   <div style="flex:1;display:flex;gap:40px;min-height:0">
@@ -291,9 +291,9 @@ export const SLIDES = {
 '12': { section: 'Interactive', html: `
 <div class="slide">
   ${hdr('Interactive', '12')}
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
-    <div style="display:flex;flex-direction:column;gap:10px"><p class="eyebrow">Interactive · beyondrepair.us</p><h2 class="gothic">The Bridge</h2></div>
-    <p data-s="1" class="b14" style="max-width:470px">My website is where HCI meets my own digital world: the bridge between a person and everything I’ve built behind Beyond Repair. Shopify underneath, with my own code for the 3D, the animation, the checkout extras and the chatbot. Every page, in the order a visitor crosses it.</p>
+  <div style="display:flex;align-items:flex-end;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:10px;flex-shrink:0"><p class="eyebrow">Interactive · beyondrepair.us</p><h2 class="gothic">The Bridge</h2></div>
+    <p data-s="1" class="b14" style="max-width:600px">My website is where HCI meets my own digital world. It’s the bridge into Beyond Repair: instead of just browsing a store, visitors step inside and enter my world, choosing a side, meeting the characters and walking through each collection. Shopify underneath, with my own code for the 3D, the animation, the checkout extras and the chatbot. Every page, in the order a visitor crosses it.</p>
   </div>
   <div style="display:flex;gap:10px">
     <div data-s="2" class="flow">${z('p12_enter_page_the_spinning_3d_br_crest_with_a_hand_dr.jpg', 'Enter page: the spinning 3D BR crest', 'object-position:50% 50%;background:#fff')}<p class="eyebrow">Enter</p></div><span data-s="2" class="arrow">→</span>
@@ -328,12 +328,12 @@ export const SLIDES = {
   </div>
   <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px">
     ${[
-      ['2', 'Goliath', 'Two forces, one fight.', 'p13_goliath_character_in_a_white_tank_and_wrapped_hand.png', 'Goliath character', 150, 'p13_goliath_collection_page_framed_film_and_a_grid_of_.jpg', 'Goliath collection page'],
-      ['3', 'Chaos', 'Chainmail, stone, warm light.', 'p13_chaos_character_crouching_in_a_knit_mask.png', 'Chaos character', 96, 'p13_chaos_collection_page_framed_film_and_a_grid_of_ch.jpg', 'Chaos collection page'],
-      ['4', 'Heist', 'Masks, bags and a bank vault.', 'p13_heist_character_in_a_white_ski_mask_and_br_tee.png', 'Heist character', 150, 'p13_heist_collection_page_framed_film_and_night_photos.jpg', 'Heist collection page'],
+      ['2', 'Goliath', '', 'p13_goliath_character_in_a_white_tank_and_wrapped_hand.png', 'Goliath character', 150, 'p13_goliath_collection_page_framed_film_and_a_grid_of_.jpg', 'Goliath collection page'],
+      ['3', 'Chaos', '', 'p13_chaos_character_crouching_in_a_knit_mask.png', 'Chaos character', 96, 'p13_chaos_collection_page_framed_film_and_a_grid_of_ch.jpg', 'Chaos collection page'],
+      ['4', 'Heist', '', 'p13_heist_character_in_a_white_ski_mask_and_br_tee.png', 'Heist character', 150, 'p13_heist_collection_page_framed_film_and_night_photos.jpg', 'Heist collection page'],
     ].map(([s, n, t, ch, cha, h, pg, pga]) => `
     <div data-s="${s}" style="display:flex;flex-direction:column;gap:10px;min-width:0">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><p class="gothic" style="font-size:34px;line-height:1">${n}</p><p style="font-size:12px;font-weight:500">${t}</p></div>
+      <p class="gothic" style="font-size:34px;line-height:1">${n}</p>
       <div style="height:160px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-top:8px;box-sizing:border-box">${z(ch, cha, `height:${h}px;max-width:100%;object-fit:contain`)}</div>
       ${z(pg, pga, 'width:100%;height:262px;object-fit:cover;object-position:50% 0;border:1px solid #2B2926')}
     </div>`).join('')}
@@ -355,7 +355,7 @@ export const SLIDES = {
       <p class="b13">A project I started and set down. I printed the frames and wrote computer-vision software with my webcam: draw a box in the air with your finger and it creates a page. That's as far as it went. Taking it further is exactly the kind of work I want to do here.</p></div>
     <div data-s="3" class="col12">${z('p14_bracelet_development_blender_model_with_the_beyond.jpg', 'Bracelet development', 'width:100%;height:220px;object-fit:cover')}
       <div style="display:flex;flex-direction:column;gap:4px"><p class="helv" style="font-size:22px">Bracelets</p><p class="quote" style="font-weight:700;font-size:20px">One fit for every wrist.</p></div>
-      <p class="b13">In progress now. Modelled in Blender, then round after round of test prints in white and black PLA and fit trials on my own wrist, working toward a universal fit that can be produced at scale.</p></div>
+      <p class="b13"><b>A project I’m working on right now.</b> Modelled in Blender, then round after round of test prints in white and black PLA and fit trials on my own wrist. Next is moving past PLA to materials better suited to something worn every day, working toward a universal fit that can be produced at scale.</p></div>
   </div>
 </div>` },
 };

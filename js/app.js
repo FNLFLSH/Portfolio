@@ -507,7 +507,7 @@ function showLb(img, fromSource) {
   LB.src = img; setZoom(false);
   const full = img.dataset.full || img.currentSrc || img.src;
   lbImg.src = full;
-  $('#lb-cap').textContent = img.alt || '';
+  $('#lb-cap').textContent = 'nocap' in img.dataset ? '' : img.alt || '';
   $('#lb-n').textContent = LB.list.length > 1 ? `${LB.i + 1} / ${LB.list.length}` : '';
   $$('.navbtn', lb).forEach(b => b.style.display = LB.list.length > 1 ? '' : 'none');
   const go = () => {
